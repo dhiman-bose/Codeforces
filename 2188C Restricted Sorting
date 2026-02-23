@@ -1,0 +1,30 @@
+
+//https://codeforces.com/contest/2188/problem/C
+#include <bits/stdc++.h>
+using namespace std;
+
+
+int main()
+{
+    int T;
+    cin>>T;
+    while(T--){
+        int n;cin>>n;
+        vector<int> a(n,0); vector<int> b(n,0);
+        for(int i=0;i<n;i++) cin>>a[i];
+        for(int i=0;i<n;i++) b[i]=a[i];
+        sort(b.begin(),b.end());
+        int k=1e9;
+        bool flag=false;
+        for(int i=0;i<n;i++){
+            if (a[i]!=b[i]){
+                k=min(k,max({a[i]-b[0],b[n-1]-a[i]})); //b[0] is the minimum and b[n-1] is the maximum since b is sorted
+                flag=true;
+            }
+        } 
+        if(!flag) cout<<-1<<endl;
+        else cout<<k<<endl;
+    }
+
+    return 0;
+}
